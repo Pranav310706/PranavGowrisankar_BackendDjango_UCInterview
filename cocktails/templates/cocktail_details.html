@@ -1,0 +1,26 @@
+<h1> Cocktail Details </h1>
+{% if drink %}
+<h2> Info on {{drink.strDrink}}</h2>
+<h3> The drink is {{drink.strAlcoholic}} </h3>
+<img src="{{ drink.strDrinkThumb }}" width="300"><br>
+<p><strong>
+    Instructions:
+</strong>
+    {{drink.strInstructions}}
+</p>
+<h4> Top 3 Ingredients </h4>
+<ul>
+    {% for item in ingredients %}
+    <li>
+        {{item.ingredient}} {%if item.measure %} -- {{item.measure}}
+        {%endif%}
+    </li>
+    {%endfor%}
+</ul>
+{% else %}
+<p>
+    No drinks found
+</p>
+{%endif%}
+<a href="/">← Back to Search</a>
+

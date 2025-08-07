@@ -1,0 +1,22 @@
+<h1> Cocktail Search </h1>
+
+<form method="get">
+    {{form.as_p}}
+    <button type="submit">Search Here</button>
+</form>
+
+{% if drinks %}
+<h2> Results for {{query}} </h2>
+<ul>
+    {% for drink in drinks %}
+    <li>
+        <a href="{% url 'cocktail_details' drink.idDrink %}">
+        <strong>{{ drink.strDrink }}</strong></a><br>
+        <img src="{{ drink.strDrinkThumb }}" width="150"><br>
+        <em>{{ drink.strInstructions }}</em>
+    </li>
+    {% endfor %}
+</ul>
+{% elif query %}
+<p>No drinks found for "{{ query }}".</p>
+{% endif %}
